@@ -1,0 +1,8 @@
+// test-fixtures/scanner-test-xss.js
+// Intentional unsafe DOM sink for XSS rule validation (CWE-79)
+
+app.get('/search', (req, res) => {
+  const searchTerm = req.query.q;
+  // Intentionally unescaped output to trigger SAST XSS detection
+  res.send(`<h1>Search results for: ${searchTerm}</h1>`);
+});
