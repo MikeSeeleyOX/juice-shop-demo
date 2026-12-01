@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: MIT
  */
 import dataErasure from './routes/dataErasure'
+import guestbook from './routes/guestbook'
 import fs = require('fs')
 import { Request, Response, NextFunction } from 'express'
 import { sequelize } from './models'
@@ -581,6 +582,9 @@ restoreOverwrittenFilesWithOriginals().then(() => {
   /* Route for dataerasure page */
   app.use('/dataerasure', dataErasure)
 
+  /* Guestbook form stored in the database */
+  app.use('/guestbook', guestbook)
+
   /* Route for redirects */
   app.get('/redirect', redirect())
 
@@ -636,7 +640,7 @@ const uploadToDisk = multer({
   })
 })
 
-const expectedModels = ['Address', 'Basket', 'BasketItem', 'Captcha', 'Card', 'Challenge', 'Complaint', 'Delivery', 'Feedback', 'ImageCaptcha', 'Memory', 'PrivacyRequestModel', 'Product', 'Quantity', 'Recycle', 'SecurityAnswer', 'SecurityQuestion', 'User', 'Wallet']
+const expectedModels = ['Address', 'Basket', 'BasketItem', 'Captcha', 'Card', 'Challenge', 'Complaint', 'Delivery', 'Feedback', 'Guestbook', 'ImageCaptcha', 'Memory', 'PrivacyRequestModel', 'Product', 'Quantity', 'Recycle', 'SecurityAnswer', 'SecurityQuestion', 'User', 'Wallet']
 while (!expectedModels.every(model => Object.keys(sequelize.models).includes(model))) {
   logger.info(`Entity models ${colors.bold(Object.keys(sequelize.models).length)} of ${colors.bold(expectedModels.length)} are initialized (${colors.yellow('WAITING')})`)
 }
