@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guestbook</title>
+  <style>
+    body {
+      margin: 0;
+      background: #303030;
+      color: whitesmoke;
+      font-family: Roboto, "Segoe UI", sans-serif;
+    }
+    header {
+      background: #546e7a;
+      padding: 16px 24px;
+      box-shadow: 0 2px 8px #201f1f;
+    }
+    header a {
+      color: whitesmoke;
+      text-decoration: none;
+      font-size: 20px;
+    }
+    main {
+      max-width: 640px;
+      margin: 32px auto 48px;
+      padding: 0 16px;
+    }
+    .card {
+      background: #424242;
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 8px 18px #202020;
+    }
+    label {
+      display: block;
+      margin-top: 16px;
+      font-size: 15px;
+    }
+    input, textarea {
+      box-sizing: border-box;
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #999898;
+      background: #424242;
+      color: whitesmoke;
+      font: inherit;
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 24px;
+      border: 0;
+      border-radius: 4px;
+      background: #546e7a;
+      color: whitesmoke;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .notice {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 6px;
+    }
+    .notice.error {
+      background: #5c2b2b;
+    }
+    .notice.saved {
+      background: #2e4a32;
+    }
+    article {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #5a5a5a;
+    }
+    article h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+    .meta {
+      margin: 4px 0 8px;
+      color: #c8c8c8;
+      font-size: 13px;
+    }
+    article p {
+      margin: 0;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/#/">OWASP Juice Shop</a>
+  </header>
+  <main>
+    <div class="card">
+      <h1>Guestbook</h1>
+      <p>Leave a note. Entries are saved and shown below.</p>
+      {{#if error}}
+        <p class="notice error" role="alert">{{{error}}}</p>
+      {{/if}}
+      {{#if saved}}
+        <p class="notice saved" role="status">Your note was saved.</p>
+      {{/if}}
+      <form action="/guestbook" method="post">
+        <input type="hidden" name="csrf" value="{{csrf}}">
+        <label for="name">Name
+          <input id="name" name="name" type="text" required maxlength="80" autocomplete="name" value="{{{name}}}">
+        </label>
+        <label for="email">Email
+          <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" value="{{{email}}}">
+        </label>
+        <label for="message">Message
+          <textarea id="message" name="message" required maxlength="1000">{{{message}}}</textarea>
+        </label>
+        <button type="submit">Save note</button>
+      </form>
+      <h2>Recent notes</h2>
+      {{#unless entries}}
+        <p>No notes yet.</p>
+      {{/unless}}
+      {{#each entries}}
+        <article>
+          <h2>{{{name}}}</h2>
+          <p class="meta">{{{email}}} · {{{createdAt}}}</p>
+          <p>{{{message}}}</p>
+        </article>
+      {{/each}}
+    </div>
+  </main>
+</body>
+</html>
